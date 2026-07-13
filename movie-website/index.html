@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CineVerse - Experience the magic of movies. Browse trending releases, search genres, rate your favorites, and manage your custom watchlist in a premium interactive interface.">
+  <title>CineVerse | Premium Movie Hub</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Background Blur Orbs -->
+  <div class="blur-orb orb-1"></div>
+  <div class="blur-orb orb-2"></div>
+  <div class="blur-orb orb-3"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="main-header">
+    <div class="nav-container">
+      <a href="#" class="logo" id="nav-logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          <path d="M2 12h20" />
+        </svg>
+        <span>Cine<span>Verse</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#" class="nav-link active" id="link-home">Home</a>
+        <a href="#explore" class="nav-link" id="link-explore">Explore</a>
+        <a href="#" class="nav-link watchlist-trigger" id="link-watchlist">
+          Watchlist
+          <span class="watchlist-count-badge" id="watchlist-count">0</span>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-box">
+          <input type="text" placeholder="Search movies..." id="search-input" aria-label="Search movies">
+          <button class="search-btn" id="search-clear-btn" style="display: none;">&times;</button>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Slider Section -->
+    <section class="hero-section" id="hero-slider-section">
+      <div class="hero-slider" id="hero-slider">
+        <!-- Dynamic Hero Slides will be injected here -->
+      </div>
+      
+      <!-- Slider Navigation -->
+      <div class="slider-controls">
+        <button class="slider-arrow prev-arrow" id="hero-prev-btn" aria-label="Previous Slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button class="slider-arrow next-arrow" id="hero-next-btn" aria-label="Next Slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="slider-dots" id="hero-dots-container">
+        <!-- Dynamic Dot Indicators -->
+      </div>
+    </section>
+
+    <!-- Main Content Grid -->
+    <section class="content-section" id="explore">
+      <div class="section-header">
+        <h2 class="section-title">Explore Catalog</h2>
+        
+        <!-- Interactive Filter & Sort Tools -->
+        <div class="filter-bar">
+          <div class="genre-tabs" id="genre-tabs-container">
+            <button class="genre-tab active" data-genre="all" id="btn-genre-all">All</button>
+            <button class="genre-tab" data-genre="Sci-Fi" id="btn-genre-scifi">Sci-Fi</button>
+            <button class="genre-tab" data-genre="Action" id="btn-genre-action">Action</button>
+            <button class="genre-tab" data-genre="Thriller" id="btn-genre-thriller">Thriller</button>
+            <button class="genre-tab" data-genre="Drama" id="btn-genre-drama">Drama</button>
+            <button class="genre-tab" data-genre="Comedy" id="btn-genre-comedy">Comedy</button>
+          </div>
+
+          <div class="sort-selector-wrapper">
+            <label for="sort-select" class="sort-label">Sort By:</label>
+            <select id="sort-select" class="sort-select">
+              <option value="popular">Popularity</option>
+              <option value="rating">Top Rated</option>
+              <option value="year">Release Year</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Movies Grid -->
+      <div class="movies-grid" id="movies-grid-container">
+        <!-- Dynamic Cards Injected Here -->
+      </div>
+      
+      <!-- No Results State -->
+      <div class="no-results" id="no-results-message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <h3>No movies found</h3>
+        <p>Try searching for a different title or clearing your filter.</p>
+        <button class="reset-filters-btn" id="reset-filters-btn">Show All Movies</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Watchlist Sliding Drawer -->
+  <aside class="watchlist-drawer" id="watchlist-drawer-panel">
+    <div class="drawer-header">
+      <h2>My Watchlist</h2>
+      <button class="close-drawer-btn" id="watchlist-close-btn" aria-label="Close Watchlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    
+    <div class="drawer-content" id="watchlist-items-container">
+      <!-- Dynamic Watchlist Items -->
+    </div>
+  </aside>
+  <div class="drawer-overlay" id="watchlist-drawer-overlay"></div>
+
+  <!-- Movie Details Modal -->
+  <div class="movie-modal" id="movie-details-modal" aria-hidden="true" role="dialog">
+    <div class="modal-backdrop" id="modal-backdrop-close"></div>
+    <div class="modal-wrapper">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Close Modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-body" id="modal-details-body">
+        <!-- Dynamic Detail Content Injected Here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast" id="toast-notification">
+    <span class="toast-message" id="toast-message-text">Watchlist updated!</span>
+  </div>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+        <span>Cine<span>Verse</span></span>
+      </div>
+      <p class="footer-tagline">Cinematic journeys, curated just for you. Browse, track, and enjoy your next cinematic escape.</p>
+      <div class="footer-divider"></div>
+      <p class="footer-copy">&copy; 2026 CineVerse Demo. Designed with passion for cinematic experiences.</p>
+    </div>
+  </footer>
+
+  <script src="main.js" type="module"></script>
+</body>
+</html>
